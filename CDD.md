@@ -11,7 +11,7 @@ Imagine you have SPI chips for driving a bunch of LEDs. On your board are four c
 
 To use the standard LED API functions, the cust area maps the SPI driver chips the according LED IDs.
 
-´´´c++
+```c++
 // create 4 devices
 cdd_spi my_spi_device1(1);  // SPI channel 1
 cdd_spi my_spi_device2(2);  // SPI channel 2
@@ -24,4 +24,4 @@ led_on(std::uint8_t id)
     my_spi_device1.set_bit(id, true);
   }
 }
-´´´
+```
