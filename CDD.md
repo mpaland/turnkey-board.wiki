@@ -1,44 +1,25 @@
-Complex Device Driver design
+#Complex Device Driver design
 
-A complex device driver is only written once for any device, chip etc.
-It can be used in/on any platform without any modification.
+The idea behind the complex device driver design is to write the driver code for any device, chip etc. only **once**!
+The CDD can be used in/on any platform without any modification. It has a device specific interface and uses the mcal interface to communicate with the hardware.
 
-A CDD uses the API to communitate with the hardware, NOT the MCAL!
+A CDD is a class which is instanciated in the cust area. Necessary communication types, ports etc. are given in the according ctor.
+Or a CDD can be directly accessed and instanciated by the application, no problem with that.
 
-A CDD can be directly accessed and instanciated by the application, no problem with that.
+## Example
+Imagine you have SPI chips for driving a bunch of LEDs. On your board are four chips connected to differend SPI busses.
 
-Imagine you have a SPI chip for driving a bunch of LEDs. And on your board you have four of them connected to differend SPI busses.
+To use the standard LED API functions, the cust area maps the SPI driver chips the according LED IDs.
 
+// create 4 devices
+cdd_spi my_spi_device1(1);  // SPI channel 1
+cdd_spi my_spi_device2(2);  // SPI channel 2
+cdd_spi my_spi_device3(3);  // SPI channel 3
+cdd_spi my_spi_device4(4);  // SPI channel 4
 
-// base class of all CDDs
-class cdd
+led_on(std::uint8_t id)
 {
-  cdd() { }
-
-  // init the device - must be called!
-  virtual void init() = 0;
-
-  // deinit the device
-  virtual void deinit() = 0;
-}
-
-class my_spi_device : public cdd
-{
-  my_spi_device(std::uint8_t spi_channel)
-  {
-    spi_channel_ = spi_channel;  // save the channel
+  if (id < 8) {
+    my_spi_device1.set_bit(id, true);
   }
-
-  void init()
-  {
-    // using the api to access the harware
-    // prepare and setup init_data_job
-    api::spi::send_msg_sync(spi_channel_, init_data_job);
-  }
-
-  // set the output to given value
-  bool set_output(std::uint8_t output_nr, bool value);
-
-  // returns the error status of the output
-  bool get_error(std::uint8_t output_nr);
 }
