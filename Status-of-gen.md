@@ -3,44 +3,41 @@ Status of the generic interfaces and modules:
 # gen
 ## api
 ###api
-Implemented. Done.
+Interface status: MATURE
 Contains just init();
 
 ### can
-TBD
+Interface status: TBD
 
 ### dio
-Implemented. Done.
+Interface status: MATURE
 
 ### exti
-In progress
+Interface status: UNSTABLE
 
 ### hid
-In progress
+Interface status: UNSTABLE
 
 ### iic
-Implemented. Done.
+Interface status: STABLE
 
 ### led
-Implemented. Done.
+Interface status: MATURE
 
 ### pwm
-TBD
+Interface status: TBD
 
 ### rtc
-Implemented. Done.
+Interface status: STABLE
 
 ### sensor
-Implemented. Done.
+Interface status: UNSTABLE
 
 ### spi
-Implemented. 
+Interface status: STABLE
 
 ### uart
-Implemented. 
+Interface status: STABLE
 
 
 ## mcal
-
-## cdd
-## sys
