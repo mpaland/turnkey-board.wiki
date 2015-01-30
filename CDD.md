@@ -1,13 +1,14 @@
 #Complex Device Driver design
 
-The idea behind the complex device driver design is to write the driver code for any device, chip etc. only **once**!
-The CDD can be used in/on any platform without any modification. It has a device specific interface and uses the mcal interface to communicate with the hardware.
+The idea behind the complex device driver design is to write driver code for any device, chip etc. only **once**!
+The CDD can be used in/on any platform without any modification. It has a device specific interface and uses its out::xxx routines to interact with with the hardware (api and/or mcal).
 
-A CDD is a class which is instanciated in the cust area. Necessary communication types, ports etc. are given in the according ctor.
-Or a CDD can be directly accessed and instanciated by the application, no problem with that.
+You write your own CDD driver by deriving it from the cdd base class.
+This class is instanciated in the cust area, because the CDD is board/platform specific. Necessary communication types, ports etc. are given in the according ctor.
+Or a CDD may be directly accessed and instanciated by the application, no problem with that.
 
 ## Example
-Imagine you have SPI chips for driving a bunch of LEDs. On your board are four chips connected to differend SPI busses.
+Imagine you have some SPI chips for driving a bunch of LEDs. On your board are four chips connected to different SPI busses.
 
 To use the standard LED API functions, the cust area maps the SPI driver chips the according LED IDs.
 
